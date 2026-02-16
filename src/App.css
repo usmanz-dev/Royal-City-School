@@ -1,0 +1,85 @@
+@keyframes animatedGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes flashGlow {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.95;
+    filter: brightness(1.2);
+  }
+  
+}
+body{
+  overflow-x: hidden;
+}
+.bg-animated-flash {
+  background: linear-gradient(-45deg, #1e3a8a, #1e40af, #1d4ed8, #1e3a8a);
+  background-size: 400% 400%;
+  animation: animatedGradient 8s ease infinite, flashGlow 2.5s ease-in-out infinite;
+}
+  .nav-link {
+    @apply relative pb-1 font-medium text-gray-700 hover:text-blue-600 transition-colors;
+  }
+  .nav-link::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background-color: #2563eb; /* blue-600 */
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::before,
+  .nav-link.active::before {
+    width: 100%;
+  }
+  /* src/CustomCursor.css */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 25px;
+  border: 3px solid #1e3a8a; /* Tailwind blue-900 */
+  background-color: #1e3a8a;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  z-index: 10000;
+  opacity: 0.25;
+}
+
+.custom-cursor.hovered {
+  width: 40px;
+  height: 40px;
+  opacity: 0.5;
+}
+.flex.items-center.space-x-3{
+  transition: 0.3s all ease-in-out; 
+  animation: move 1.3s alternate;
+}
+@keyframes  move{
+  0%{
+    transform: translateX(-400px);
+ 
+  }
+  100%{
+
+  }
+  
+}
+ 
